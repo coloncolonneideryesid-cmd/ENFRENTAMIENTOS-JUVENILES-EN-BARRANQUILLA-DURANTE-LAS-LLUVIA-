@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Metodológica - Formulario OSCC Barranquilla</title>
+    <style>
+        :root {
+            --primary: #1a5f7a;
+            --secondary: #2c7873;
+            --accent: #ff6b6b;
+            --light: #f7f9fc;
+            --dark: #2d3436;
+            --warning: #ffa726;
+            --success: #4caf50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .logo-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .logo {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-bottom: 3px solid var(--light);
+            overflow-x: auto;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-tab {
+            flex: 1;
+            min-width: 150px;
+            padding: 20px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--dark);
+            transition: all 0.3s ease;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            background: #f8f9fa;
+        }
+
+        .nav-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: linear-gradient(to bottom, rgba(26, 95, 122, 0.05), transparent);
+        }
+
+        /* Main Content */
+        .tab-content {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Form Section Styles */
+        .form-section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: var(--light);
+            border-radius: 10px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .section-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .field-group {
+            margin-bottom: 25px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .field-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .field-name {
+            font-size: 1.2em;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .field-type {
+            background: var(--warning);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .field-type.required {
+            background: var(--accent);
+        }
+
+        .field-type.optional {
+            background: var(--success);
+        }
+
+        .field-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 1em;
+            line-height: 1.7;
+        }
+
+        .field-example {
+            background: #fff9e6;
+            border-left: 4px solid var(--warning);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .example-title {
+            font-weight: 600;
+            color: var(--warning);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .example-title i {
+            font-style: normal;
+        }
+
+        .example-content {
+            color: #666;
+        }
+
+        .tips-box {
+            background: #e8f4ff;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tips-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .tips-content ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .tips-content li {
+            margin-bottom: 8px;
+        }
+
+        /* Visual Example */
+        .visual-example {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .visual-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .form-preview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .preview-field {
+            margin-bottom: 15px;
+        }
+
+        .preview-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .preview-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: #f9f9f9;
+        }
+
+        .preview-select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: #f9f9f9;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success), var(--secondary));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 10px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        /* Buttons */
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-btn.prev {
+            background: #f8f9fa;
+            color: var(--dark);
+            border: 2px solid #ddd;
+        }
+
+        .nav-btn.next {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .print-btn {
+            background: var(--warning);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 30px auto;
+            display: block;
+        }
+
+        .print-btn:hover {
+            background: #ff9800;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-disclaimer {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-preview {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .nav-tab {
+                text-align: left;
+                padding: 15px;
+            }
+            
+            header {
+                padding: 30px 20px;
+            }
+            
+            .tab-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Guía Metodológica</h1>
+            <p class="subtitle">Formulario de Levantamiento de Problemáticas - OSCC Barranquilla</p>
+            <p style="margin-top: 10px; opacity: 0.9;">Riñas y enfrentamientos juveniles durante temporadas de lluvia</p>
+            
+            <div class="logo-section">
+                <div class="logo">OSCC Barranquilla</div>
+                <div class="logo">Alcaldía Distrital</div>
+                <div class="logo">Seguridad y Convivencia</div>
+            </div>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="intro">Introducción</button>
+            <button class="nav-tab" data-tab="section1">Sección 1: Información General</button>
+            <button class="nav-tab" data-tab="section2">Sección 2: Contexto y Detalles</button>
+            <button class="nav-tab" data-tab="section3">Sección 3: Consecuencias</button>
+            <button class="nav-tab" data-tab="section4">Sección 4: Respuestas</button>
+            <button class="nav-tab" data-tab="final">Finalización</button>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-header">
+                <span>Progreso de la Guía</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">Iniciando guía metodológica</div>
+        </div>
+
+        <!-- Introducción Tab -->
+        <div id="intro" class="tab-content active">
+            <div class="form-section">
+                <div class="section-header">
+                    <div class="section-number">📌</div>
+                    <h2 class="section-title">Introducción a la Guía</h2>
+                </div>
+                
+                <div class="field-group">
+                    <div class="field-description">
+                        <p>Esta guía tiene como objetivo explicar paso a paso cómo completar correctamente el <strong>Formulario de Levantamiento de Problemáticas</strong> de la Oficina de Seguridad y Convivencia Ciudadana (OSCC) de Barranquilla.</p>
+                        
+                        <p style="margin-top: 20px;">El formulario está diseñado para recopilar información precisa sobre incidentes de riñas y enfrentamientos juveniles que ocurren durante las temporadas de lluvia en la ciudad. La información recogida permite:</p>
+                        
+                        <ul style="margin: 20px 0 20px 30px; color: #555; line-height: 1.8;">
+                            <li>Identificar patrones de comportamiento</li>
+                            <li>Priorizar zonas de intervención</li>
+                            <li>Diseñar estrategias de prevención efectivas</li>
+                            <li>Asignar recursos adecuadamente</li>
+                            <li>Medir el impacto de las intervenciones</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tips-box">
+                    <div class="tips-title">🔑 Aspectos Clave</div>
+                    <div class="tips-content">
+                        <ul>
+                            <li><strong>Confidencialidad:</strong> Toda la información es protegida según la Ley 1581 de 2012</li>
+                            <li><strong>Precisión:</strong> Es fundamental reportar datos reales y verificables</li>
+                            <li><strong>Oportunidad:</strong> Reportar lo más pronto posible después del incidente</li>
+                            <li><strong>Objetividad:</strong> Evitar opiniones personales, solo hechos observables</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-header">
+                        <div class="field-name">Autorización de Datos Personales</div>
+                        <div class="field-type required">OBLIGATORIO</div>
+                    </div>
+                    <div class="field-description">
+                        <p>Al inicio del formulario encontrarás la siguiente declaración:</p>
+                        <div class="field-example">
+                            <div class="example-title"><i>📄</i> Texto de Autorización</div>
+                            <div class="example-content">
+                                "Al diligenciar este formulario, autorizo de manera libre, previa, expresa y voluntaria el tratamiento de mis datos personales conforme a la Ley 1581 de 2012 y su normativa reglamentaria. La información será utilizada únicamente para fines relacionados con las actividades de la Oficina de Seguridad y Convivencia Ciudadana 'OSCC' de la Alcaldía Local."
+                            </div>
+                        </div>
+                        <p style="margin-top: 15px;"><strong>Importante:</strong> Al marcar la casilla de aceptación, confirmas que has leído y comprendido esta declaración.</p>
+                    </div>
+                </div>
+
+                <div class="visual-example">
+                    <div class="visual-title">Vista Previa del Formulario</div>
+                    <div class="form-preview">
+                        <div class="preview-field">
+                            <label class="preview-label">Fecha de la Observación</label>
+                            <input type="date" class="preview-input">
+                        </div>
+                        <div class="preview-field">
+                            <label class="preview-label">Localidad del Incidente</label>
+                            <select class="preview-select">
+                                <option>Seleccione...</option>
+                                <option>Riomar</option>
+                                <option>Norte-Centro Histórico</option>
+                                <option>Suroccidente</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección 1: Información General -->
+        <div id="section1" class="tab-content">
+            <div class="form-section">
+                <div class="section-header">
+                    <div class="section-number">1</div>
+                    <h2 class="section-title">Información General del Caso</h2>
+                </div>
+                
+                <div class="field-group">
+                    <div class="field-header">
+                        <div class="field-name">Fecha y Hora del Incidente</div>
+                        <div class="field-type required">OBLIGATORIO</div>
+                    </div>
+                    <div class="field-description">
+                        <p>Registra la fecha y hora exacta (o aproximada) en que ocurrió el incidente. Esta información es crucial para:</p>
+                        <ul style="margin: 15px 0 15px 25px; color: #555;">
+                            <li>Correlacionar eventos con condiciones climáticas</li>
+                            <li>Identificar patrones temporales</li>
+                            <li>Verificar con reportes policiales</li>
+                        </ul>
+                    </div>
+                    <div class="field-example">
+                        <div class="example-title"><i>📅</i> Ejemplo Correcto</div>
+                        <div class="example-content">
+                            <strong>Fecha:</strong> 15/10/2024<br>
+                            <strong>Hora:</strong> 14:30 (aproximadamente 2:30 PM)
+                        </div>
+                    </div>
+                    <div class="tips-box">
+                        <div class="tips-title">💡 Recomendaciones</div>
+                        <div class="tips-content">
+                            <ul>
+                                <li>Si no recuerdas la hora exacta, marca la aproximada</li>
+                                <li>Para incidentes prolongados, registra la hora de inicio</li>
+                                <li>Considera si fue día hábil o fin de semana</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-header">
+                        <div class="field-name">Ubicación Geográfica</div>
+                        <div class="field-type required">OBLIGATORIO</div>
+                    </div>
+                    <div class="field-description">
+                        <p>Especifica la localidad, barrio y dirección exacta del incidente. La georreferenciación permite crear mapas de calor para identificar zonas críticas.</p>
+                        
+                        <div class="form-preview" style="margin-top: 20px;">
+                            <div class="preview-field">
+                                <label class="preview-label">Localidad</label>
+                                <select class="preview-select">
+                                    <option>Seleccione...</option>
+                                    <option>Riomar</option>
+                                    <option>Norte-Centro Histórico</option>
+                                    <option>Suroccidente</option>
+                                    <option>Metropolitana</option>
+                                    <option>Suroriente</option>
+                                </select>
+                            </div>
+                            <div class="preview-field">
+                                <label class="preview-label">Barrio</label>
+                                <input type="text" class="preview-input" placeholder="Ej: Las Nieves">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-example">
+                        <div class="example-title"><i>📍</i> Ejemplo de Georreferenciación</div>
+                        <div class="example-content">
+                            <strong>Localidad:</strong> Suroccidente<br>
+                            <strong>Barrio:</strong> Las Nieves<br>
+                            <strong>Dirección:</strong> Carrera 45 con Calle 72<br>
+                            <strong>Punto de referencia:</strong> Frente al parque infantil
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-header">
+                        <div class="field-name">Tipo de Evento</div>
+                        <div class="field-type required">OBLIGATORIO</div>
+                    </div>
+                    <div class="field-description">
+                        <p>Selecciona la categoría que mejor describa el incidente observado:</p>
+                        
+                        <div class="checkbox-group" style="margin-top: 15px;">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tipo1" disabled checked>
+                                <label for="tipo1">Riña o pelea</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tipo2" disabled>
+                                <label for="tipo2">Enfrentamiento grupal ("guerra de pandillas")</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tipo3" disabled>
+                                <label for="tipo3">Vandalismo</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tipo4" disabled>
+                                <label for="tipo4">Otro (especificar)</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tips-box">
+                        <div class="tips-title">📝 Definiciones</div>
+                        <div class="tips-content">
+                            <ul>
+                                <li><strong>Riña o pelea:</strong> Confrontación física entre 2 o más personas</li>
+                                <li><strong>Enfrentamiento grupal:</strong> Conflicto organizado entre grupos rivales</li>
+                                <li><strong>Vandalismo:</strong> Daño intencional a propiedad pública o privada</li>
+                                <li><strong>Otro:</strong> Cualquier evento no cubierto por las opciones anteriores</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección 2: Contexto y Detalles -->
+        <div id="section2" class="tab-content">
+            <div class="form-section">
+                <div class="section-header">
+                    <div class="section-number">2</div>
+                    <h2 class="section-title">Contexto y Detalles de la Situación</h2>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-header">
+                        <div class="field-name">Condiciones Climáticas</div>
+                        <div class="field-type required">OBLIGATORIO</div>
+                    </div>
+                    <div class="field-description">
+                        <p>Esta sección es específica para incidentes relacionados con lluvias. Describe las condiciones meteorológicas durante el evento:</p>
+                        
+                        <div class="checkbox-group" style="margin-top: 15px;">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="clima1" disabled>
+                                <label for="clima1">Lluvia leve</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="clima2" disabled checked>
+                                <label for="clima2">Lluvia fuerte</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="clima3" disabled>
+                                <label for="clima3">Aguacero con vientos</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="clima4" disabled>
+                                <label for="clima4">Inundación o "arroyo"</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-example">
+                        <div class="example-title"><i>🌧️</i> Relación Lluvia-Incidente</div>
+                        <div class="example-content">
+                            "Los enfrentamientos suelen intensificarse durante aguaceros fuertes porque:
+                            <ul style="margin-top: 10px;">
+                                <li>Hay menos presencia policial en las calles</li>
+                                <li>Los jóvenes no pueden realizar actividades deportivas al aire libre</li>
+                                <li>Se crea un ambiente de 'impunidad temporal'</li>
+                                <li>El ruido de la lluvia encubre los sonidos de la pelea</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-header">
+                        <div class="field-name">Características de los Participantes</div>
+                        <div class="field-type">OPCIONAL</div>
+                    </div>
+                    <div class="field-description">
+                        <p>Proporciona información demográfica sobre los involucrados:</p>
+                        
+                        <div class="form-preview" style="margin-top: 20px;">
+                            <div class="preview-field">
+                                <label class="preview-label">Cantidad aproximada</label>
+                                <input type="text" class="preview-input" placeholder="Ej: 15-20 jóvenes">
+                            </div>
+                            <div class="preview-field">
+                                <label class="preview-label">Edades estimadas</label>
+                                <select class="preview-select">
+                                    <option>Seleccione...</option>
+                                    <option>Menores de 12 años</option>
+                                    <option>13 a 16 años</option>
+                                    <option>17 a 20 años</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tips-box">
+                        <div class="tips-title">👥 Tipos de Participación</div>
+                        <div class="tips-content">
+                            <ul>
+                                <li><strong>Individuos aislados:</strong> Pelea entre pocas personas sin organización aparente</li>
+                                <li><strong>Grupos pequeños (2-5):</strong> Confrontación entre pequeños grupos</li>
+                                <li><strong>Bandas o "pandillas":</strong> Enfrentamiento organizado entre grupos rivales</li>
+                                <li><strong>Participación de adultos:</strong> Indica si hubo adultos involucrados o solo como espectadores</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-header">
+                        <div class="field-name">Armas y Elementos Utilizados</div>
+                        <div class="field-type">OPCIONAL</div>
+                    </div>
+                    <div class="field-description">
+                        <p>Registra cualquier objeto utilizado durante el enfrentamiento:</p>
+                        
+                        <div class="checkbox-group" style="margin-top: 15px;">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="arma1" disabled checked>
+                                <label for="arma1">Piedras</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="arma2" disabled>
+                                <label for="arma2">Armas blancas (cuchillos, machetes)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="arma3" disabled>
+                                <label for="arma3">Botellas o palos</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="arma4" disabled>
+                                <label for="arma4">Armas de fuego</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-example">
+                        <div class="example-title"><i>⚠️</i> Importancia de este dato</div>
+                        <div class="example-content">
+                            El tipo de armas utilizadas determina el nivel de riesgo y la respuesta necesaria:
+                            <ul style="margin-top: 10px;">
+                                <li><strong>Piedras/botellas:</strong> Intervención policial estándar</li>
+                                <li><strong>Armas blancas:</strong> Requiere equipo especializado</li>
+                                <li><strong>Armas de fuego:</strong> Activación inmediata de protocolos de alto riesgo</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-header">
+                        <div class="field-name">Posibles Causas o Detonantes</div>
+                        <div class="field-type">OPCIONAL</div>
+                    </div>
+                    <div class="field-description">
+                        <p>Identifica los factores que pudieron desencadenar el incidente:</p>
+                        
+                        <div class="checkbox-group" style="margin-top: 15px;">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="causa1" disabled>
+                                <label for="causa1">Enfrentamientos territoriales</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="causa2" disabled checked>
+                                <label for="causa2">Rivalidad entre barrios</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="causa3" disabled>
+                                <label for="causa3">Influencia de redes sociales / retos virales</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="causa4" disabled>
+                                <label for="causa4">Falta de espacios de ocio y deporte</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección 3: Consecuencias -->
+        <div id="section3" class="tab-content">
+            <div class="form-section">
+                <div class="section-header">
+                    <div class="section-number">3</div>
+                    <h2 class="section-title">Consecuencias y Afectaciones</h2>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-header">
+                        <div class="field-name">Personas Heridas o Lesionadas</div>
+                        <div class="field-type">OPCIONAL</div>
+                    </div>
+                    <div class="field-description">
+                        <p>Informa sobre las consecuencias físicas del incidente:</p>
+                        
+                        <div class="form-preview" style="margin-top: 20px;">
+                            <div class="preview-field">
+                                <label class="preview-label">Nivel de lesiones</label>
+                                <select class="preview-select">
+                                    <option>Seleccione...</option>
+                                    <option>Sí, leves (rasguños, moretones)</option>
+                                    <option>Sí, graves (fracturas, heridas profundas)</option>
+                                    <option>Sí, fatal (fallecimiento)</option>
+                                    <option>No, pero hubo alto riesgo</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tips-box">
+                        <div class="tips-title">🏥 Niveles de Gravedad</div>
+                        <div class="tips-content">
+                            <ul>
+                                <li><strong>Leves:</strong> No requieren hospitalización</li>
+                                <li><strong>Graves:</strong> Requieren atención médica especializada</li>
+                                <li><strong>Fatales:</strong> Resultado en muerte</li>
+                                <li><strong>Alto riesgo:</strong> Situación que pudo terminar en lesiones graves</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-header">
+                        <div class="field-name">Daños a la Propiedad</div>
+                        <div class="field-type">OPCIONAL</div>
+                    </div>
+                    <div class="field-description">
+                        <p>Reporta cualquier daño material causado durante el incidente:</p>
+                        
+                        <div class="checkbox-group" style="margin-top: 15px;">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="daño1" disabled>
+                                <label for="daño1">Sí, a viviendas o negocios</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="daño2" disabled checked>
+                                <label for="daño2">Sí, a vehículos</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="daño3" disabled>
+                                <label for="daño3">Sí, a infraestructura pública</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="daño4" disabled>
+                                <label for="daño4">No</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-header">
+                        <div class="field-name">Afectaciones a la Comunidad</div>
+                        <div class="field-type">OPCIONAL</div>
+                    </div>
+                    <div class="field-description">
+                        <p>Describe el impacto social y emocional en la comunidad:</p>
+                        
+                        <div class="checkbox-group" style="margin-top: 15px;">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="afecta1" disabled checked>
+                                <label for="afecta1">Miedo e inseguridad entre vecinos</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="afecta2" disabled>
+                                <label for="afecta2">Interrupción del tránsito</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="afecta3" disabled checked>
+                                <label for="afecta3">Daño a bienes de la comunidad</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="afecta4" disabled>
+                                <label for="afecta4">Sensación de abandono por autoridades</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-example">
+                        <div class="example-title"><i>🏘️</i> Impacto Comunitario</div>
+                        <div class="example-content">
+                            "Después del enfrentamiento, los vecinos reportaron:
+                            <ul style="margin-top: 10px;">
+                                <li>Padres no permiten que sus hijos salgan a jugar</li>
+                                <li>Comercios cierran más temprano por seguridad</li>
+                                <li>Desconfianza entre residentes de diferentes sectores</li>
+                                <li>Aumento de solicitudes de reubicación</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección 4: Respuestas -->
+        <div id="section4" class="tab-content">
+            <div class="form-section">
+                <div class="section-header">
+                    <div class="section-number">4</div>
+                    <h2 class="section-title">Respuestas y Acciones de los Actores</h2>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-header">
+                        <div class="field-name">Respuesta de la Comunidad</div>
+                        <div class="field-type">OPCIONAL</div>
+                    </div>
+                    <div class="field-description">
+                        <p>Registra cómo reaccionaron los vecinos y testigos:</p>
+                        
+                        <div class="checkbox-group" style="margin-top: 15px;">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="resp1" disabled>
+                                <label for="resp1">Intentaron intervenir</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="resp2" disabled checked>
+                                <label for="resp2">Se refugiaron en sus casas</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="resp3" disabled>
+                                <label for="resp3">Llamaron a la Policía</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="resp4" disabled>
+                                <label for="resp4">Otro (especificar)</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-header">
+                        <div class="field-name">Respuesta de las Autoridades</div>
+                        <div class="field-type">OPCIONAL</div>
+                    </div>
+                    <div class="field-description">
+                        <p>Documenta la intervención de las autoridades:</p>
+                        
+                        <div class="checkbox-group" style="margin-top: 15px;">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="aut1" disabled>
+                                <label for="aut1">Presencia policial inmediata</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="aut2" disabled>
+                                <label for="aut2">Capturas o aprehensiones</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="aut3" disabled checked>
+                                <label for="aut3">No hubo respuesta</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="aut4" disabled>
+                                <label for="aut4">La respuesta fue tardía o ineficaz</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-example">
+                        <div class="example-title"><i>⏱️</i> Tiempos de Respuesta</div>
+                        <div class="example-content">
+                            <strong>Respuesta inmediata:</strong> Menos de 10 minutos<br>
+                            <strong>Respuesta tardía:</strong> Más de 30 minutos<br>
+                            <strong>Sin respuesta:</strong> No llegaron autoridades<br>
+                            <strong>Ineficaz:</strong> Llegaron pero no pudieron controlar la situación
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Finalización -->
+        <div id="final" class="tab-content">
+            <div class="form-section">
+                <div class="section-header">
+                    <div class="section-number">✅</div>
+                    <h2 class="section-title">Finalización y Envío del Formulario</h2>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-description">
+                        <p>Una vez completadas todas las secciones del formulario, asegúrate de:</p>
+                        
+                        <div class="checklist" style="margin: 20px 0;">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="checkFinal1">
+                                <label for="checkFinal1">Revisar que todos los campos obligatorios estén completos</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="checkFinal2">
+                                <label for="checkFinal2">Verificar la precisión de fechas y ubicaciones</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="checkFinal3">
+                                <label for="checkFinal3">Confirmar que la información sea objetiva y basada en hechos</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="checkFinal4">
+                                <label for="checkFinal4">Asegurar que los datos personales estén protegidos</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-header">
+                        <div class="field-name">Proceso de Envío</div>
+                    </div>
+                    <div class="field-description">
+                        <p>El formulario puede enviarse de las siguientes formas:</p>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                            <div style="background: #e8f5e9; padding: 20px; border-radius: 8px;">
+                                <h4 style="color: var(--success); margin-bottom: 10px;">📱 Envío Digital</h4>
+                                <ul style="color: #555;">
+                                    <li>Formulario en línea en la página de OSCC</li>
+                                    <li>Aplicación móvil oficial</li>
+                                    <li>Correo electrónico: oscc@barranquilla.gov.co</li>
+                                </ul>
+                            </div>
+                            <div style="background: #fff3e0; padding: 20px; border-radius: 8px;">
+                                <h4 style="color: var(--warning); margin-bottom: 10px;">📄 Envío Físico</h4>
+                                <ul style="color: #555;">
+                                    <li>Oficinas de OSCC en cada localidad</li>
+                                    <li>Puntos de recepción en comisarías</li>
+                                    <li>Juntas de Acción Comunal</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-header">
+                        <div class="field-name">Seguimiento del Reporte</div>
+                    </div>
+                    <div class="field-description">
+                        <p>Después de enviar el formulario:</p>
+                        <ul style="margin: 15px 0 15px 25px; color: #555; line-height: 1.8;">
+                            <li>Recibirás un número de ticket para seguimiento</li>
+                            <li>El equipo de OSCC analizará la información en 72 horas</li>
+                            <li>Los datos se integrarán al sistema de gestión territorial</li>
+                            <li>Puedes solicitar información sobre el proceso en cualquier momento</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tips-box">
+                    <div class="tips-title">🎯 Impacto de tu Reporte</div>
+                    <div class="tips-content">
+                        <p>Cada formulario completado contribuye a:</p>
+                        <ul>
+                            <li>Crear mapas de calor de zonas conflictivas</li>
+                            <li>Diseñar operativos policiales focalizados</li>
+                            <li>Planificar programas de prevención juvenil</li>
+                            <li>Asignar recursos a las zonas más necesitadas</li>
+                            <li>Reducir la violencia en temporadas de lluvia</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <button class="print-btn" onclick="window.print()">
+                    🖨️ Imprimir Guía Completa
+                </button>
+            </div>
+        </div>
+
+        <div class="navigation-buttons">
+            <button class="nav-btn prev" id="prevBtn" disabled>
+                ← Anterior
+            </button>
+            <button class="nav-btn next" id="nextBtn">
+                Siguiente →
+            </button>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <h3 style="margin-bottom: 20px;">Oficina de Seguridad y Convivencia Ciudadana - OSCC</h3>
+                <p>Alcaldía Distrital de Barranquilla</p>
+                <p>📞 Línea de atención: 339 1552 | ✉️ oscc@barranquilla.gov.co</p>
+                
+                <div class="footer-disclaimer">
+                    <p><strong>Confidencialidad y Protección de Datos:</strong> Toda la información recolectada a través de este formulario está protegida por la Ley 1581 de 2012 y se utiliza exclusivamente para fines de seguridad y convivencia ciudadana. Los datos personales serán tratados con estricta confidencialidad.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.nav-tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const progressFill = document.getElementById('progressFill');
+            const progressPercent = document.getElementById('progressPercent');
+            const progressText = document.getElementById('progressText');
+            
+            const tabOrder = ['intro', 'section1', 'section2', 'section3', 'section4', 'final'];
+            let currentTabIndex = 0;
+            
+            function updateProgress() {
+                const progress = ((currentTabIndex + 1) / tabOrder.length) * 100;
+                progressFill.style.width = `${progress}%`;
+                progressPercent.textContent = `${Math.round(progress)}%`;
+                
+                const progressMessages = [
+                    'Iniciando guía metodológica',
+                    'Completando información general',
+                    'Detallando contexto del incidente',
+                    'Registrando consecuencias',
+                    'Documentando respuestas',
+                    'Finalizando y enviando'
+                ];
+                
+                progressText.textContent = progressMessages[currentTabIndex];
+                
+                // Update button states
+                prevBtn.disabled = currentTabIndex === 0;
+                nextBtn.textContent = currentTabIndex === tabOrder.length - 1 ? 'Finalizar' : 'Siguiente →';
+            }
+            
+            function changeTab(tabId) {
+                // Hide all tab contents
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Remove active class from all tabs
+                tabs.forEach(tab => {
+                    tab.classList.remove('active');
+                });
+                
+                // Show current tab content
+                document.getElementById(tabId).classList.add('active');
+                
+                // Add active class to current tab
+                document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+                
+                // Update current tab index
+                currentTabIndex = tabOrder.indexOf(tabId);
+                updateProgress();
+            }
+            
+            // Set up tab click events
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    changeTab(tabId);
+                });
+            });
+            
+            // Set up navigation buttons
+            nextBtn.addEventListener('click', function() {
+                if (currentTabIndex < tabOrder.length - 1) {
+                    changeTab(tabOrder[currentTabIndex + 1]);
+                } else {
+                    // Final action
+                    alert('¡Guía completada! Ahora estás listo para llenar el formulario correctamente.');
+                }
+            });
+            
+            prevBtn.addEventListener('click', function() {
+                if (currentTabIndex > 0) {
+                    changeTab(tabOrder[currentTabIndex - 1]);
+                }
+            });
+            
+            // Initialize
+            updateProgress();
+            
+            // Add data-tab attributes to tabs
+            tabs.forEach((tab, index) => {
+                tab.setAttribute('data-tab', tabOrder[index]);
+            });
+            
+            // Print functionality
+            window.addEventListener('beforeprint', function() {
+                // Show all sections for printing
+                tabContents.forEach(content => {
+                    content.style.display = 'block';
+                });
+            });
+            
+            window.addEventListener('afterprint', function() {
+                // Restore tabbed view
+                tabContents.forEach(content => {
+                    content.style.display = 'none';
+                });
+                document.getElementById(tabOrder[currentTabIndex]).style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>
